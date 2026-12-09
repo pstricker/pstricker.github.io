@@ -4,52 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f3d2e">
+<meta name="theme-color" content="#070b1a">
 <title>Christmas Lights Limo Night · Sat Dec 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0f3d2e;--g2:#1b6b4f;--r:#c8102e;--gold:#f5c542;--bg:#f6f3ec;--ink:#1d2421;--mut:#5d6a64;--card:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-header{background:linear-gradient(160deg,var(--g),#0a2a20);color:#fff;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 18px 26px;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--r) 0 18px,var(--gold) 18px 36px,var(--g2) 36px 54px,#4aa3df 54px 72px)}
-header .emoji{font-size:40px;letter-spacing:6px}
-h1{margin:6px 0 4px;font-size:26px;line-height:1.15}
-header p{margin:0;opacity:.9}
-.pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border-radius:99px;padding:6px 14px;font-size:14px}
-main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
-h2{font-size:19px;margin:28px 4px 10px;color:var(--g)}
-.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.card.now{outline:3px solid var(--gold)}
-.row{display:flex;gap:12px;align-items:flex-start}
-.time{flex:0 0 66px;font-weight:700;color:var(--r);font-size:15px;padding-top:2px}
-.time small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+:root{--bg:#070b1a;--ink:#eef1ff;--mut:#9aa3c7;--gold:#ffd27a;--red:#ff5d6c;--green:#5fe0a8;--blue:#6fb8ff;--line:rgba(255,255,255,.11)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(1px 1px at 20px 30px,#fff,transparent),
+  radial-gradient(1px 1px at 130px 85px,rgba(255,255,255,.7),transparent),
+  radial-gradient(1.5px 1.5px at 205px 150px,rgba(255,255,255,.6),transparent),
+  radial-gradient(1px 1px at 70px 195px,rgba(255,255,255,.5),transparent),
+  radial-gradient(60vmax 40vmax at 85% -10%,rgba(111,184,255,.20),transparent 60%),
+  radial-gradient(50vmax 40vmax at -15% 35%,rgba(255,93,108,.13),transparent 60%),
+  radial-gradient(55vmax 45vmax at 115% 85%,rgba(95,224,168,.11),transparent 60%);
+  background-size:260px 240px,260px 240px,260px 240px,260px 240px,auto,auto,auto}
+header,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:calc(54px + env(safe-area-inset-top)) 20px 18px}
+.lights{position:absolute;top:calc(14px + env(safe-area-inset-top));left:-4%;right:-4%;display:flex;justify-content:space-between;border-top:1.5px solid rgba(255,255,255,.22);border-radius:50%/0 0 26px 26px;height:26px}
+.lights i{width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:4px;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:twinkle 2.6s ease-in-out infinite}
+.lights i:nth-child(4n+1){--c:var(--red)}
+.lights i:nth-child(4n+2){--c:var(--gold);animation-delay:.6s}
+.lights i:nth-child(4n+3){--c:var(--green);animation-delay:1.2s}
+.lights i:nth-child(4n){--c:var(--blue);animation-delay:1.8s}
+.lights i:nth-child(odd){transform:translateY(5px)}
+@keyframes twinkle{50%{opacity:.35}}
+.kicker{margin:0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+h1{margin:12px 0 16px;font:500 clamp(36px,10.5vw,52px)/1.02 "Fraunces",serif;letter-spacing:-.015em}
+h1 em{display:block;font-weight:400;background:linear-gradient(100deg,var(--gold),#ff9d6c 60%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.pill{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:99px;padding:7px 16px;font-size:13.5px;font-weight:500}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h2{display:flex;align-items:center;gap:14px;margin:36px 4px 14px;font:italic 400 24px/1.1 "Fraunces",serif;color:var(--ink)}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.card{position:relative;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;margin:0 0 12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.time{flex:0 0 62px;font:600 21px/1.15 "Fraunces",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.time small{display:block;margin-top:3px;font:600 10.5px/1.2 "Figtree",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.pickup .time{color:var(--green)}
+.drop .time{color:var(--blue)}
+.pit{border-style:dashed}
 .body{flex:1;min-width:0}
-.body h3{margin:0 0 2px;font-size:17px;line-height:1.25}
-.src{color:inherit;text-decoration:underline;text-decoration-color:var(--g2);text-underline-offset:3px}
-.addr{color:var(--mut);font-size:14px;margin:0 0 6px}
-.body p{margin:0 0 8px;font-size:15px}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;margin:0 6px 6px 0;background:#e8f3ee;color:var(--g2)}
-.tag.red{background:#fde8ea;color:var(--r)}
-.tag.gold{background:#fff4cf;color:#8a6a00}
-.btn{display:inline-block;background:var(--g2);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border-radius:10px;padding:9px 14px;margin:2px 6px 0 0}
-.btn.big{display:block;text-align:center;font-size:16px;padding:14px;margin:0 0 10px;background:var(--r)}
-.btn.alt{background:#fff;color:var(--g2);border:2px solid var(--g2);padding:7px 12px}
-.pickup{border-left:6px solid var(--g2)}
-.drop{border-left:6px solid var(--gold)}
-.pit{border-left:6px solid #4aa3df}
-ul{margin:6px 0 0;padding-left:20px}
-li{margin:4px 0}
-.note{font-size:13px;color:var(--mut);margin:6px 4px}
-.photo{background:repeating-linear-gradient(45deg,#eef3f0 0 10px,#e4ece8 10px 20px);border-radius:12px;height:120px;display:flex;align-items:center;justify-content:center;color:#8a978f;font-size:13px;margin:8px 0}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 30px}
+.body h3{margin:0 0 3px;font-size:17px;font-weight:600;line-height:1.28}
+.addr{margin:0 0 8px;color:var(--mut);font-size:13.5px}
+.body p{margin:0 0 10px;font-size:15px;color:#d5daf2}
+.body p:last-child{margin-bottom:0}
+.tag{display:inline-block;margin:0 6px 8px 0;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.03em;background:rgba(95,224,168,.13);color:var(--green)}
+.tag.gold{background:rgba(255,210,122,.14);color:var(--gold)}
+.tag.red{background:rgba(255,93,108,.15);color:var(--red)}
+.btn{display:inline-block;margin-top:2px;border:1px solid rgba(255,210,122,.45);border-radius:99px;padding:8px 16px;color:var(--gold);font-size:13.5px;font-weight:600;text-decoration:none}
+.btn:after{content:" →"}
+.btn.big{display:block;margin:0 0 6px;padding:17px 16px;border:0;border-radius:18px;text-align:center;font-size:16px;font-weight:700;color:#210a0c;background:linear-gradient(120deg,var(--gold),#ff9d6c 55%,var(--red));box-shadow:0 12px 40px -8px rgba(255,93,108,.55)}
+.btn.big:after{content:none}
+ul{margin:0;padding-left:20px}
+li{margin:6px 0;font-size:15px;color:#d5daf2}
+li::marker{color:var(--gold)}
+.note{margin:10px 4px;font-size:13px;color:var(--mut)}
+.note a{color:var(--gold)}
+footer{text-align:center;padding:6px 18px 40px;font:italic 400 20px "Fraunces",serif;color:var(--gold)}
+
+header{padding-top:calc(72px + env(safe-area-inset-top))}
+header:before{content:"";position:absolute;top:0;left:0;right:0;height:calc(12px + env(safe-area-inset-top));background:repeating-linear-gradient(-45deg,#d8323f 0 14px,#fff4e0 14px 28px);box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.lights{top:calc(30px + env(safe-area-inset-top))}
+.card[data-start]{padding:0;
+  -webkit-mask:radial-gradient(circle 9px at 84px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 84px 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 9px at 84px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 84px 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.card[data-start]:before,.card[data-start]:after{content:"";position:absolute;left:73px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line)}
+.card[data-start]:before{top:-11px}
+.card[data-start]:after{bottom:-11px}
+.card[data-start] .row{gap:0;align-items:stretch}
+.card[data-start] .time{flex:0 0 84px;display:flex;flex-direction:column;justify-content:center;padding:16px 4px;border-right:2px dashed rgba(255,255,255,.17);text-align:center}
+.card[data-start] .body{padding:15px 16px}
+.card.now{border-color:var(--gold);background:rgba(255,210,122,.09);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 38px rgba(255,210,122,.17)}
+.card.now:before,.card.now:after{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card.now .time{border-right-color:rgba(255,210,122,.6)}
+.card.now .body:before{content:"Now";display:inline-block;margin-bottom:7px;padding:2px 11px;border-radius:99px;background:var(--gold);color:#1d1400;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+main>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+main>*:nth-child(1){animation-delay:45ms}
+main>*:nth-child(2){animation-delay:90ms}
+main>*:nth-child(3){animation-delay:135ms}
+main>*:nth-child(4){animation-delay:180ms}
+main>*:nth-child(5){animation-delay:225ms}
+main>*:nth-child(6){animation-delay:270ms}
+main>*:nth-child(7){animation-delay:315ms}
+main>*:nth-child(8){animation-delay:360ms}
+main>*:nth-child(9){animation-delay:405ms}
+main>*:nth-child(10){animation-delay:450ms}
+main>*:nth-child(11){animation-delay:495ms}
+main>*:nth-child(12){animation-delay:540ms}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="emoji">🎄✨🚐</div>
-  <h1>Christmas Lights Limo Night</h1>
-  <p>Strickers · Howells · Mars</p>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="kicker">Strickers · Howells · Mars</p>
+  <h1>Christmas Lights <em>Limo Night</em></h1>
   <span class="pill">Saturday, Dec 12, 2026 · 4:30 – 8:15 PM</span>
 </header>
 
@@ -64,21 +118,21 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 30px}
 <h2>The lights</h2>
 
 <div class="card" data-start="17:26" data-end="17:34"><div class="row"><div class="time">5:26<small>8 min</small></div><div class="body">
-<h3><a class="src" href="https://dougcosocial.com/christmas-lights-parker" target="_blank" rel="noopener noreferrer">Peanuts on Bradbury Ranch Drive</a></h3>
+<h3>Peanuts on Bradbury Ranch Drive</h3>
 <p class="addr">11223 Bradbury Ranch Dr, Parker</p>
 <p>The Peanuts gang on a blue-lit lawn, with an inflatable snowman and Santa and a lit reindeer. A sweet, close-to-home first stop.</p>
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=39.513674137362614,-104.7982525832478">Directions</a>
 </div></div></div>
 
 <div class="card" data-start="17:44" data-end="17:52"><div class="row"><div class="time">5:44<small>8 min</small></div><div class="body">
-<h3><a class="src" href="https://dougcosocial.com/christmas-lights-parker" target="_blank" rel="noopener noreferrer">Santa's Toy Shop on Candy Cane Lane</a></h3>
+<h3>Santa's Toy Shop on Candy Cane Lane</h3>
 <p class="addr">11715 Crow Hill Dr, Parker</p>
 <p>Santa, a lit reindeer and sleigh, the Grinch and giant ornaments across the front yard. A great warm-up stop.</p>
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=39.5039828,-104.7578919">Directions</a>
 </div></div></div>
 
 <div class="card" data-start="17:55" data-end="18:10"><div class="row"><div class="time">5:55<small>15 min</small></div><div class="body">
-<h3><a class="src" href="https://dougcosocial.com/christmas-lights-parker" target="_blank" rel="noopener noreferrer">The North Pole at Idyllwilde + Santa's Character Village</a></h3>
+<h3>The North Pole at Idyllwilde + Santa's Character Village</h3>
 <p class="addr">21351 &amp; 21400 Tyrolite Ave, Parker</p>
 <span class="tag gold">⭐ Main event</span>
 <p>The star block. A 20-foot megatree and a handmade sleigh for photos at the North Pole, with Santa's Character Village right across the street. Roll the windows down and look both ways.</p>
@@ -92,7 +146,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 30px}
 </div></div></div>
 
 <div class="card" data-start="18:39" data-end="18:54"><div class="row"><div class="time">6:39<small>15 min</small></div><div class="body">
-<h3><a class="src" href="https://dougcosocial.com/christmas-lights-parker" target="_blank" rel="noopener noreferrer">Lights on the Lane</a></h3>
+<h3>Lights on the Lane</h3>
 <p class="addr">22117 Pebble Brook Ln, Parker</p>
 <span class="tag gold">⭐ Music show</span><span class="tag">5:30–10 PM nightly</span>
 <p>A music-synced show across two linked houses with about 6,850 lights and a 13-minute playlist. We'll stay for the full show if the line of cars is moving.</p>
@@ -100,7 +154,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 30px}
 </div></div></div>
 
 <div class="card" data-start="19:07" data-end="19:15"><div class="row"><div class="time">7:07<small>8 min</small></div><div class="body">
-<h3><a class="src" href="https://dougcosocial.com/christmas-lights-parker" target="_blank" rel="noopener noreferrer">Star Wars on Dunraven Street</a></h3>
+<h3>Star Wars on Dunraven Street</h3>
 <p class="addr">19443 Dunraven St, Parker</p>
 <span class="tag red">Finale</span>
 <p>Darth Vader, stormtroopers, BB-8 and a "Hoth Christmas" ship inflatable on the porch, under a multicolor roofline.</p>
@@ -121,7 +175,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 30px}
 <li>If we're ahead, add the Running Creek Lane angels (11518 Running Creek Ln) between Crow Hill and Tyrolite.</li>
 </ul></div>
 
-<p class="note">Tap a stop name to see its listing. Display info from the <a href="https://dougcosocial.com/christmas-lights-douglas-county">DougCo Social Christmas lights list</a> (last checked Dec 9, 2026) and the <a href="https://letstalkparker.org/en/projects/holidays-map?view=card">Town of Parker holiday lights map</a>.</p>
+<p class="note">Display info from the <a href="https://dougcosocial.com/christmas-lights-douglas-county">DougCo Social Christmas lights list</a> (last checked Dec 9, 2026) and the <a href="https://letstalkparker.org/en/projects/holidays-map?view=card">Town of Parker holiday lights map</a>.</p>
 </main>
 <footer>Merry Christmas! 🎅</footer>
 
