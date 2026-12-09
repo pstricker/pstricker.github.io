@@ -20,7 +20,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
   radial-gradient(1.5px 1.5px at 205px 150px,rgba(255,255,255,.6),transparent),
   radial-gradient(1px 1px at 70px 195px,rgba(255,255,255,.5),transparent),
   radial-gradient(60vmax 40vmax at 85% -10%,rgba(111,184,255,.20),transparent 60%),
-  radial-gradient(50vmax 40vmax at -15% 35%,rgba(255,93,108,.13),transparent 60%),
+  radial-gradient(50vmax 40vmax at -15% 35%,rgba(255,45,149,.22),transparent 60%),
   radial-gradient(55vmax 45vmax at 115% 85%,rgba(95,224,168,.11),transparent 60%);
   background-size:260px 240px,260px 240px,260px 240px,260px 240px,auto,auto,auto}
 header,main,footer{position:relative;z-index:1}
@@ -82,6 +82,33 @@ header:before{content:"";position:absolute;top:0;left:0;right:0;height:calc(12px
 .card.now:before,.card.now:after{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .card.now .time{border-right-color:rgba(255,210,122,.6)}
 .card.now .body:before{content:"Now";display:inline-block;margin-bottom:7px;padding:2px 11px;border-radius:99px;background:var(--gold);color:#1d1400;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+:root{--pink:#ff2d95;--red:#ff2d95}
+header{overflow:hidden;padding-bottom:0}
+h1 em{background:linear-gradient(100deg,#ff9ed2,var(--pink) 55%,#d4169a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px rgba(255,45,149,.55))}
+.limo{display:block;width:min(86%,340px);margin:26px auto 0;filter:drop-shadow(0 10px 16px rgba(255,45,149,.5));animation:drive 1.2s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes drive{from{transform:translateX(70vw);opacity:0}}
+.ride{margin:8px 0 0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.ride b{color:#ff8cc8;font-weight:700}
+.wave{display:block;width:calc(100% + 40px);height:44px;margin:14px -20px 0;filter:drop-shadow(0 0 8px rgba(255,45,149,.7))}
+main{padding-top:20px}
+.btn.big{color:#fff;border:1px solid rgba(255,255,255,.4);background:linear-gradient(180deg,#ff86c6 0%,var(--pink) 46%,#cf0f70 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.2),0 12px 40px -8px rgba(255,45,149,.75);text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.card[data-start] .time{border-radius:19px 0 0 19px;border-right-color:rgba(255,140,200,.35);color:#ff8cc8;background:
+  repeating-linear-gradient(45deg,rgba(255,45,149,.2) 0 1px,transparent 1px 12px),
+  repeating-linear-gradient(-45deg,rgba(255,45,149,.2) 0 1px,transparent 1px 12px),
+  rgba(255,45,149,.08)}
+.card.pickup .time{color:var(--green)}
+.card.drop .time{color:var(--blue)}
+.card.pit .time{color:var(--gold)}
+.card.now .time{color:var(--gold)}
+footer{position:relative;overflow:hidden;padding-bottom:110px}
+footer:after{content:"";position:absolute;left:-25%;right:-25%;bottom:0;height:90px;opacity:.6;transform:perspective(260px) rotateX(58deg);transform-origin:bottom;background:
+  linear-gradient(var(--bg),transparent 75%),
+  repeating-linear-gradient(90deg,var(--bg) 0 3px,transparent 3px 40px),
+  repeating-linear-gradient(0deg,var(--bg) 0 3px,transparent 3px 30px),
+  linear-gradient(90deg,#ff2d95,#6fb8ff,#5fe0a8,#ffd27a,#ff2d95,#6fb8ff,#5fe0a8,#ffd27a,#ff2d95);
+  background-size:auto,auto,auto,200% 100%;animation:disco 9s linear infinite}
+@keyframes disco{to{background-position:0 0,0 0,0 0,-200% 0}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 main>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
 main>*:nth-child(1){animation-delay:45ms}
@@ -105,6 +132,27 @@ main>*:nth-child(12){animation-delay:540ms}
   <p class="kicker">Strickers · Howells · Mars</p>
   <h1>Christmas Lights <em>Limo Night</em></h1>
   <span class="pill">Saturday, Dec 12, 2026 · 4:30 – 8:15 PM</span>
+  <svg class="limo" viewBox="0 0 320 72" role="img" aria-label="Pinky, the pink stretch Escalade">
+  <defs><linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8cc8"/><stop offset=".45" stop-color="#ff2d95"/><stop offset="1" stop-color="#c90f6e"/></linearGradient></defs>
+  <ellipse cx="160" cy="66" rx="150" ry="4" fill="#ff2d95" opacity=".35"/>
+  <path d="M12 52V35q0-5 6-6l44-3 14-14q2-2 6-2h214q9 0 10 9l1 33z" fill="url(#paint)"/>
+  <path d="M81 15h209q5 0 5 5v9H66z" fill="#090b13"/>
+  <path d="M102 15h3v14h-3zM128 15h3v14h-3zM262 15h3v14h-3z" fill="#ff2d95"/>
+  <path d="M84 17l-12 11" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M92 40h200" stroke="#eef2fa" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="12" y="49" width="295" height="5" rx="2" fill="#0d0f17"/>
+  <rect x="12" y="31" width="7" height="5" rx="1.5" fill="#fff6c8"/>
+  <rect x="12" y="38" width="5" height="9" rx="1" fill="#dfe5f0"/>
+  <rect x="303" y="22" width="4" height="11" rx="1.5" fill="#ff3b3b"/>
+  <g fill="#0d0f17"><circle cx="58" cy="53" r="13"/><circle cx="262" cy="53" r="13"/></g>
+  <g fill="#d5dbe8"><circle cx="58" cy="53" r="7.5"/><circle cx="262" cy="53" r="7.5"/></g>
+  <g fill="#0d0f17"><circle cx="58" cy="53" r="2"/><circle cx="262" cy="53" r="2"/></g>
+</svg>
+  <p class="ride">Riding in <b>&ldquo;Pinky&rdquo;</b></p>
+  <svg class="wave" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-10 24C70 2 150 2 225 22s150 20 225 0 110-16 160-6" fill="none" stroke="#ff2d95" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-10 35C70 13 150 13 225 33s150 20 225 0 110-16 160-6" fill="none" stroke="#5fe0a8" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
 </header>
 
 <main>
