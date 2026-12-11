@@ -98,7 +98,12 @@ header:before{content:"";position:absolute;top:0;left:0;right:0;height:calc(12px
 .card.now{border-color:var(--gold);background:rgba(255,210,122,.09);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 38px rgba(255,210,122,.17)}
 .card.now:before,.card.now:after{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .card.now .time{border-right-color:rgba(255,210,122,.6)}
-.card.now .body:before{content:"Now";display:inline-block;margin-bottom:7px;padding:2px 11px;border-radius:99px;background:var(--gold);color:#1d1400;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.card.next{border-color:var(--blue);border-style:dashed;background:rgba(111,184,255,.07)}
+.card.next:before,.card.next:after{border-color:var(--blue)}
+.card.next .time{border-right-color:rgba(111,184,255,.55)}
+.card.done{opacity:.42}
+.body[data-status]:before{content:attr(data-status);display:inline-block;margin-bottom:7px;padding:2px 11px;border-radius:99px;background:var(--gold);color:#1d1400;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.card.next .body[data-status]:before{background:var(--blue);color:#04182b}
 
 :root{--pink:#ff2d95;--red:#ff2d95}
 header{overflow:hidden;padding-bottom:0}
@@ -116,6 +121,7 @@ main{padding-top:20px}
 .card.drop .time{color:var(--blue)}
 .card.pit .time{color:var(--gold)}
 .card.now .time{color:var(--gold)}
+.card.next .time{color:var(--blue)}
 footer{position:relative;overflow:hidden;padding-bottom:110px}
 footer:after{content:"";position:absolute;left:-25%;right:-25%;bottom:0;height:90px;opacity:.6;transform:perspective(260px) rotateX(58deg);transform-origin:bottom;background:
   linear-gradient(var(--bg),transparent 75%),
@@ -220,15 +226,33 @@ main>*:nth-child(12){animation-delay:540ms}
 <footer>Merry Christmas! 🎅</footer>
 
 <script>
-// Highlight the current stop on the day of the party (device local time).
+// Schedule tracker for the day of the party (device local time): dims finished
+// stops, marks the current stop with a countdown, and marks the next stop while
+// we're driving. Add ?now=18:10 to the URL to preview any time on any day.
 (function(){
-  var d=new Date();
-  if(d.getFullYear()!==2026||d.getMonth()!==11||d.getDate()!==12)return;
-  var m=d.getHours()*60+d.getMinutes();
+  var cards=[].slice.call(document.querySelectorAll('.card[data-start]'));
   function mins(s){var p=s.split(':');return +p[0]*60+ +p[1]}
-  var cards=document.querySelectorAll('.card[data-start]'),best=null;
-  cards.forEach(function(c){var a=mins(c.dataset.start),b=mins(c.dataset.end);if(m>=a&&m<b)best=c;else if(!best&&m<a)best=c;});
-  if(best){best.classList.add('now');}
+  function dur(n){n=Math.max(1,Math.ceil(n));return n<60?n+' min':Math.floor(n/60)+' hr'+(n%60?' '+n%60+' min':'')}
+  var q=/[?&]now=(\d{1,2}:\d{2})/.exec(location.search),fixed=q?mins(q[1]):null;
+  function tick(){
+    var d=new Date(),m=fixed!==null?fixed:d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+    var on=fixed!==null||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===12),found=false;
+    cards.forEach(function(c){
+      var a=mins(c.dataset.start),b=mins(c.dataset.end),state='',label='';
+      if(on){
+        if(m>=b)state='done';
+        else if(m>=a){state='now';found=true;label=c.classList.contains('drop')?'Now':'Now \u00b7 leave in '+dur(b-m);}
+        else if(!found){state='next';found=true;label='Next \u00b7 arrive in '+dur(a-m);}
+      }
+      ['done','now','next'].forEach(function(k){c.classList.toggle(k,k===state)});
+      var body=c.querySelector('.body');
+      if(label)body.setAttribute('data-status',label);else body.removeAttribute('data-status');
+    });
+  }
+  tick();
+  setInterval(tick,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+  window.addEventListener('pageshow',tick);
 })();
 </script>
 </body>
